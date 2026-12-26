@@ -31,7 +31,7 @@ Images go to an `assets` folder beside the document by default. Native VS Code i
 
 No telemetry, network access, clipboard polling, shell commands, or temporary files.
 
-More details: [product contract](docs/PDR.md) · [platform support](docs/platform-matrix.md) · [development](docs/development.md)
+More details: [platform support](docs/platform-matrix.md) · [development](docs/development.md)
 
 ---
 
