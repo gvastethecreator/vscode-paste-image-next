@@ -4,10 +4,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
+const clear = { r: 0, g: 0, b: 0, alpha: 0 };
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const media = path.join(root, "media");
-const source = path.join(media, "source", "paste-image-next-approved.png");
-const expected = await sharp(source).ensureAlpha().resize(256, 256, { fit: "contain" }).png().toBuffer();
+const source = path.join(media, "source", "paste-image-next-palette.png");
+const expected = await sharp(source).ensureAlpha()
+  .trim({ background: clear, threshold: 4 })
+  .resize(248, 248, { fit: "contain", background: clear })
+  .extend({ top: 4, bottom: 4, left: 4, right: 4, background: clear })
+  .png().toBuffer();
 assert.deepEqual(await readFile(path.join(media, "icon.png")), expected, "media/icon.png is not a direct render of the approved raster source.");
 await verifyAlphaBounds(source, "Approved icon source");
 await verifyAlphaPng(path.join(media, "icon.png"), 256, 256, "Marketplace icon");

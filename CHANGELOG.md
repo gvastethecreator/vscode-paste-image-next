@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- In Paste As..., review the file path and the exact reference before saving. Cancel to leave the document and disk untouched.
+- Updated the extension icon to match the Color My Workspaces palette.
+
 ## [0.1.1] - 2026-10-26
 
 - Refreshed README screenshots from the packaged extension running in stable VS Code.

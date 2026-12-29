@@ -168,6 +168,7 @@ async function run() {
   // packaging layer in test:integration. Keep noninteractive installed checks.
   if (process.env.VSIX_SMOKE !== "1") {
   const originalInput = vscode.window.showInputBox;
+  const originalInfo = vscode.window.showInformationMessage;
   const gif = Uint8Array.from(Buffer.from("R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==", "base64"));
   const originalTransfer = dataTransfer("animation.gif", gif, "image/gif");
   originalTransfer.set("image/png", new FileItem({ data: async () => png, name: "rendered.png" }));
@@ -176,13 +177,24 @@ async function run() {
   const suggestions = [];
   vscode.window.showInputBox = async (options) => { suggestions.push(options.value); return options.prompt.startsWith("Image alt") ? "Animation example" : options.value; };
   try {
+    let preview;
+    vscode.window.showInformationMessage = async (_message, options) => { preview = options.detail; };
+    await assert.rejects(provider.resolveDocumentPasteEdit(originalEdits[0], neverCancelled.token), vscode.CancellationError);
+    assert.match(preview, /animation\.gif/);
+    assert.equal(originalEdits[0].additionalEdit, undefined);
+    suggestions.length = 0;
+    vscode.window.showInformationMessage = async (_message, options, accept) => { preview = options.detail; return accept; };
     const image = await provider.resolveDocumentPasteEdit(originalEdits[0], neverCancelled.token);
+    assert.ok(preview.endsWith(image.insertText));
     assert.match(image.insertText, /animation\.gif" alt="Animation example"/);
     assert.deepEqual(suggestions, ["animation", "animation"]);
     await applyResolvedPaste(html, insertAt, image);
     const gifUri = vscode.Uri.joinPath(vscode.Uri.joinPath(html.uri, ".."), pathFromReference(image.insertText));
     assert.deepEqual([...await vscode.workspace.fs.readFile(gifUri)], [...gif], "GIF bytes were transcoded.");
-  } finally { vscode.window.showInputBox = originalInput; }
+  } finally {
+    vscode.window.showInputBox = originalInput;
+    vscode.window.showInformationMessage = originalInfo;
+  }
   }
   await htmlConfiguration.update("filename", "collision", vscode.ConfigurationTarget.Workspace);
   await vscode.workspace.fs.writeFile(vscode.Uri.joinPath(assetsDirectory, "collision.png"), png);

@@ -246,7 +246,22 @@ export class PasteImageProvider implements vscode.DocumentPasteEditProvider<Pend
         settings.pathStyle,
         workspaceFolder?.uri.path,
       );
-      edit.insertText = formatReference(edit.pending.format, referencePath, altText);
+      const reference = formatReference(edit.pending.format, referencePath, altText);
+      if (edit.pending.details) {
+        const destination = workspaceFolder ? vscode.workspace.asRelativePath(assetUri, false) : referencePath;
+        const action = "Paste Image";
+        const choice = await vscode.window.showInformationMessage(
+          "Save the image and insert this reference?",
+          { modal: true, detail: `File: ${destination}\n\n${reference}` },
+          action,
+        );
+        throwIfCancelled(token);
+        if (choice !== action) throw new vscode.CancellationError();
+        if (document.isClosed || document.version !== edit.pending.documentVersion) {
+          throw new PasteError("stale", "The document changed while previewing the image. Paste again.");
+        }
+      }
+      edit.insertText = reference;
       const additionalEdit = new vscode.WorkspaceEdit();
       additionalEdit.createFile(assetUri, {
         contents: edit.pending.bytes,

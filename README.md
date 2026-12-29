@@ -25,6 +25,8 @@
 
 ## Use
 
+In **Paste As...**, review the file path and the exact reference before saving. Cancel to leave the document and disk untouched.
+
 Copy one image, open a supported file, and use normal **Paste**. Use **Paste As...** to choose the name, alt text, syntax, or path-only result.
 
 Images go to an `assets` folder beside the document by default. Native VS Code image paste keeps priority in Markdown unless you explicitly enable this extension there.
