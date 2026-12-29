@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.2.0] - 2026-12-29
 
 - In Paste As..., review the file path and the exact reference before saving. Cancel to leave the document and disk untouched.
 - Updated the extension icon to match the Color My Workspaces palette.

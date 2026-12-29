@@ -5,6 +5,8 @@
 
 **Paste a clipboard image into HTML, CSS, or MDX as a project asset.**
 
+[Try the interactive demo](https://paste-image-next.gvaste.dev/)
+
 <p align="center">
   <a href="https://github.com/gvastethecreator/vscode-paste-image-next/releases"><img alt="Release" src="https://shieldcn.dev/github/gvastethecreator/vscode-paste-image-next/release.png?size=xs&color=111111" /></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=gvastethecreator.paste-image-next"><img alt="VS Code Marketplace" src="https://shieldcn.dev/badge/vscode-marketplace-abcde3.png?size=xs&logo=ri%3ATbBrandVscode&color=111111" /></a>
